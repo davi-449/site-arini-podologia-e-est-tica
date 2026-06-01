@@ -3,24 +3,29 @@
 @tailwind utilities;
 
 @layer base {
-  body {
-    @apply font-sans bg-cream text-graphite antialiased selection:bg-gold selection:text-white;
+  html {
+    scroll-behavior: smooth;
   }
   
+  body {
+    @apply bg-arini-light text-arini-dark font-sans overflow-x-hidden;
+  }
+
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display;
+    @apply font-display tracking-tight;
   }
 }
 
 @layer utilities {
   .glass-panel {
-    @apply bg-white/60 backdrop-blur-lg border border-white/40 shadow-glass;
+    @apply bg-white/70 backdrop-blur-xl border border-white/40 shadow-glass;
   }
-  .glass-card {
-    @apply bg-white/80 backdrop-blur-md border border-white/50 shadow-2xl shadow-sage/10 rounded-3xl;
+  
+  .glass-panel-dark {
+    @apply bg-arini-dark/80 backdrop-blur-xl border border-white/10 shadow-2xl;
   }
-}
 
-html {
-  scroll-behavior: smooth;
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-arini-nude to-arini-sage;
+  }
 }
