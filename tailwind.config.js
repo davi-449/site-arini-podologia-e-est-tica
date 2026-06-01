@@ -2,40 +2,35 @@
 export default {
   content: [
     "./index.html",
-    "./src/*.{js,ts,jsx,tsx}",
+    "./src/**/*.{js,ts,jsx,tsx}",
   ],
   theme: {
     extend: {
-      colors: {
-        sage: {
-          50: '#f4f6f4',
-          100: '#e3e9e5',
-          200: '#c7d5cd',
-          300: '#a1b9ad',
-          400: '#799a8b',
-          500: '#5c7d6c',
-          600: '#486656',
-          700: '#3a5248',
-          800: '#31423b',
-          900: '#2a3731',
-          950: '#151e1a',
-        },
-        nude: {
-          50: '#fdfbf9',
-          100: '#f9f5f0',
-          200: '#f2e8de',
-          300: '#e7d3c0',
-          400: '#d7b599',
-          500: '#c99a75',
-          600: '#bb8056',
-          700: '#9c6645',
-          800: '#7e543a',
-          900: '#674631',
-        }
-      },
       fontFamily: {
-        sans: ['Plus Jakarta Sans', 'sans-serif'],
-        display: ['Outfit', 'sans-serif'],
+        sans: ['Manrope', 'sans-serif'],
+        display: ['Syne', 'sans-serif'],
+      },
+      colors: {
+        gold: {
+          light: '#F5E6E6',
+          DEFAULT: '#D4AF37',
+          dark: '#B5952F'
+        },
+        sage: {
+          light: '#A3B19F',
+          DEFAULT: '#8A9A86',
+          dark: '#6F7E6B'
+        },
+        cream: '#FCFAFA',
+        nude: '#E2D5C4',
+        graphite: '#2D3748'
+      },
+      backgroundImage: {
+        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+        'hero-gradient': 'linear-gradient(to right bottom, rgba(252, 250, 250, 0.9), rgba(252, 250, 250, 0.7))'
+      },
+      boxShadow: {
+        'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.07)',
       }
     },
   },
