@@ -11,3 +11,4 @@ export const ImagePlaceholder = ({ text, className }: { text: string, className?
     </div>
   );
 };
+
