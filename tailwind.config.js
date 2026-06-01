@@ -7,23 +7,29 @@ export default {
   theme: {
     extend: {
       colors: {
-        arini: {
-          nude: '#C2A894',
-          nudedark: '#A98F7A',
-          sage: '#8B9A86',
-          sagedark: '#74836F',
-          dark: '#2D332A',
-          light: '#F9F9F8',
-          cream: '#EFEAE4'
+        sage: {
+          50: '#f4f7f5',
+          100: '#e5eee7',
+          200: '#cdddd2',
+          300: '#a7c3b2',
+          400: '#7b9e87',
+          500: '#5c8068',
+          600: '#466551',
+          700: '#3a5142',
+          800: '#314237',
+          900: '#29372e',
+        },
+        nude: {
+          100: '#f5f0ec',
+          200: '#ebdcd0',
+          300: '#dfc4af',
+          400: '#d1a88b',
+          500: '#c5926f',
         }
       },
       fontFamily: {
         sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-        display: ['"Outfit"', 'sans-serif'],
-      },
-      boxShadow: {
-        'glass': '0 8px 32px 0 rgba(194, 168, 148, 0.15)',
-        'glass-hover': '0 12px 40px 0 rgba(194, 168, 148, 0.25)',
+        heading: ['"Outfit"', 'sans-serif'],
       }
     },
   },

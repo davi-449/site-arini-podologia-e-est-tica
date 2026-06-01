@@ -1,26 +1,10 @@
 import React, { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { 
-  MapPin, 
-  Phone, 
-  Clock, 
-  Star, 
-  ChevronRight, 
-  Menu, 
-  X, 
-  CheckCircle2, 
-  Sparkle,
-  Leaf,
-  Droplets,
-  Heart
-} from 'lucide-react';
+import { motion } from 'framer-motion';
+import { MapPin, Phone, Star, Clock, ChevronRight, CheckCircle2, Shield } from 'lucide-react';
 
-const WHATSAPP_URL = "https://wa.me/5511952681111?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20na%20Arini.";
-
-// Animation variants
-const fadeUp = {
+const fadeIn = {
   hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] } }
+  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: "easeOut" } }
 };
 
 const staggerContainer = {
@@ -32,429 +16,293 @@ const staggerContainer = {
 };
 
 export default function App() {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
+    const handleScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
   return (
-    <div className="min-h-screen bg-arini-light font-sans text-arini-dark">
-      
+    <div className="min-h-screen bg-sage-50 font-sans text-sage-900 overflow-x-hidden">
       {/* Navigation */}
-      <nav className={`fixed w-full z-50 transition-all duration-500 ${isScrolled ? 'bg-white/80 backdrop-blur-xl border-b border-white/20 shadow-sm py-4' : 'bg-transparent py-6'}`}>
-        <div className="max-w-7xl mx-auto px-6 lg:px-12 flex justify-between items-center">
-          <motion.div 
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            className="flex items-center gap-2"
-          >
-            <span className="font-display font-semibold text-2xl tracking-tight text-arini-dark">
-              Arini<span className="text-arini-nude">.</span>
-            </span>
-          </motion.div>
-
-          <div className="hidden md:flex items-center gap-8 font-medium text-sm text-arini-dark/80">
-            <a href="#sobre" className="hover:text-arini-nude transition-colors">A Clínica</a>
-            <a href="#servicos" className="hover:text-arini-nude transition-colors">Especialidades</a>
-            <a href="#protocolo" className="hover:text-arini-nude transition-colors">Protocolo Arini</a>
-            <a href="#depoimentos" className="hover:text-arini-nude transition-colors">Relatos</a>
-            <a 
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-arini-dark text-white px-6 py-3 rounded-full hover:bg-arini-nude transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5"
-            >
-              Agendar Avaliação
-            </a>
+      <nav className={`fixed w-full z-50 transition-all duration-500 ${scrolled ? 'bg-white/80 backdrop-blur-md shadow-sm py-4' : 'bg-transparent py-6'}`}>
+        <div className="container mx-auto px-6 flex justify-between items-center">
+          <div className="text-2xl font-heading font-bold text-sage-800 tracking-tight">
+            ARINI <span className="text-nude-500 font-light">Podologia e Estética</span>
           </div>
-
-          <button 
-            className="md:hidden text-arini-dark"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
+          <a href="https://wa.me/5511952681111" target="_blank" rel="noreferrer" className="hidden md:flex items-center gap-2 bg-sage-600 hover:bg-sage-700 text-white px-6 py-2.5 rounded-full transition-all text-sm font-medium shadow-lg shadow-sage-900/20">
+            <Phone size={16} />
+            Agendar Agora
+          </a>
         </div>
       </nav>
 
-      {/* Mobile Menu */}
-      <AnimatePresence>
-        {isMobileMenuOpen && (
-          <motion.div 
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            className="fixed top-[72px] left-0 w-full bg-white/95 backdrop-blur-xl z-40 border-b border-gray-100 overflow-hidden md:hidden"
-          >
-            <div className="flex flex-col p-6 gap-4">
-              <a href="#sobre" onClick={() => setIsMobileMenuOpen(false)} className="text-lg font-medium py-2 border-b border-gray-100">A Clínica</a>
-              <a href="#servicos" onClick={() => setIsMobileMenuOpen(false)} className="text-lg font-medium py-2 border-b border-gray-100">Especialidades</a>
-              <a href="#protocolo" onClick={() => setIsMobileMenuOpen(false)} className="text-lg font-medium py-2 border-b border-gray-100">Protocolo Arini</a>
-              <a 
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 bg-arini-dark text-white text-center px-6 py-4 rounded-xl font-medium"
-              >
-                Agendar Agora
-              </a>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center pt-24 pb-12 overflow-hidden">
-        {/* Background Image with Overlay */}
+      <section className="relative min-h-[90vh] flex items-center justify-center pt-20">
         <div className="absolute inset-0 z-0">
           <img 
-            src="https://image.pollinations.ai/prompt/luxurious%20spa%20massage%20room%20warm%20lighting%20photorealistic%208k%20nude%20tones?width=1920&height=1080&nologo=true" 
-            alt="Ambiente Luxuoso Arini" 
-            className="w-full h-full object-cover object-center"
+            src="/images/img_1.jpg" 
+            alt="Interior da Clínica Arini" 
+            className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-arini-light/95 via-arini-light/80 to-arini-light/95 backdrop-blur-[2px]"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-sage-900/90 via-sage-900/70 to-transparent"></div>
         </div>
-
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 w-full">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <motion.div 
-              initial="hidden"
-              animate="visible"
-              variants={staggerContainer}
-              className="max-w-2xl"
-            >
-              <motion.div variants={fadeUp} className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel mb-6">
-                <span className="w-2 h-2 rounded-full bg-arini-nude animate-pulse"></span>
-                <span className="text-sm font-medium text-arini-dark/80 tracking-wide uppercase">Diadema, SP</span>
-              </motion.div>
-              
-              <motion.h1 variants={fadeUp} className="text-5xl md:text-6xl lg:text-7xl font-display font-semibold leading-[1.1] mb-6">
-                A Referência em <span className="text-arini-nude">Podologia</span> e Estética Avançada.
-              </motion.h1>
-              
-              <motion.p variants={fadeUp} className="text-lg md:text-xl text-arini-dark/70 mb-10 leading-relaxed max-w-xl">
-                Descubra o padrão ouro em cuidados com a sua saúde e beleza. Tratamentos exclusivos em um ambiente projetado para o seu bem-estar absoluto, bem no centro de Diadema.
-              </motion.p>
-              
-              <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-4">
-                <a 
-                  href={WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="bg-arini-nude text-white px-8 py-4 rounded-full font-medium flex items-center justify-center gap-2 hover:bg-arini-nudedark transition-all duration-300 shadow-xl shadow-arini-nude/20 hover:-translate-y-1"
-                >
-                  Agendar minha Avaliação
-                  <ChevronRight size={20} />
-                </a>
-                <a 
-                  href="#servicos"
-                  className="px-8 py-4 rounded-full font-medium flex items-center justify-center gap-2 bg-white/50 border border-arini-nude/20 hover:bg-white text-arini-dark transition-all duration-300"
-                >
-                  Ver Tratamentos
-                </a>
-              </motion.div>
+        
+        <div className="container mx-auto px-6 relative z-10 flex flex-col items-start text-left">
+          <motion.div 
+            initial="hidden" 
+            animate="visible" 
+            variants={staggerContainer}
+            className="max-w-3xl"
+          >
+            <motion.div variants={fadeIn} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-white mb-8">
+              <Star className="text-yellow-400 fill-yellow-400" size={16} />
+              <span className="text-sm font-medium tracking-wide">Avaliação 4.9 • 336 Clientes Satisfeitos em Diadema</span>
             </motion.div>
-          </div>
+            
+            <motion.h1 variants={fadeIn} className="text-5xl md:text-7xl font-heading font-bold text-white leading-[1.1] mb-6">
+              A Referência em <br/>
+              <span className="text-nude-300">Podologia e Estética</span> <br/>
+              no Centro de Diadema
+            </motion.h1>
+            
+            <motion.p variants={fadeIn} className="text-lg md:text-xl text-sage-50 mb-10 max-w-2xl font-light leading-relaxed">
+              Tratamentos exclusivos de alto padrão para sua saúde e bem-estar. Descubra o conforto e a excelência que você merece na Arini.
+            </motion.p>
+            
+            <motion.div variants={fadeIn} className="flex flex-col sm:flex-row gap-4">
+              <a href="https://wa.me/5511952681111" target="_blank" rel="noreferrer" className="flex items-center justify-center gap-2 bg-nude-400 hover:bg-nude-500 text-white px-8 py-4 rounded-full transition-all text-lg font-medium shadow-xl shadow-nude-500/30">
+                Agendar Minha Avaliação
+                <ChevronRight size={20} />
+              </a>
+              <a href="#sobre" className="flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white px-8 py-4 rounded-full transition-all text-lg font-medium">
+                Conhecer a Clínica
+              </a>
+            </motion.div>
+          </motion.div>
         </div>
       </section>
 
-      {/* Social Proof */}
-      <section className="py-12 bg-white border-y border-gray-100">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <motion.div 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
-            variants={staggerContainer}
-            className="grid grid-cols-2 md:grid-cols-4 gap-8 divide-x divide-gray-100"
-          >
-            <motion.div variants={fadeUp} className="flex flex-col items-center text-center px-4">
-              <div className="flex text-yellow-400 mb-2">
-                {[...Array(5)].map((_, i) => <Star key={i} size={20} fill="currentColor" />)}
+      {/* Stats/Badges */}
+      <section className="bg-white py-12 border-b border-sage-100">
+        <div className="container mx-auto px-6">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {[
+              { icon: MapPin, text: "Centro, Diadema", sub: "Av. São José, 54" },
+              { icon: Star, text: "4.9/5 Estrelas", sub: "336 Avaliações no Google" },
+              { icon: Shield, text: "Biossegurança", sub: "Esterilização Rigorosa" },
+              { icon: Clock, text: "Atendimento Vip", sub: "Com hora marcada" }
+            ].map((item, i) => (
+              <div key={i} className="flex flex-col items-center text-center gap-3">
+                <div className="w-12 h-12 bg-sage-50 rounded-full flex items-center justify-center text-sage-600 mb-2">
+                  <item.icon size={24} />
+                </div>
+                <h4 className="font-heading font-semibold text-sage-800">{item.text}</h4>
+                <p className="text-sm text-sage-500">{item.sub}</p>
               </div>
-              <p className="text-3xl font-display font-semibold text-arini-dark mb-1">4.9/5</p>
-              <p className="text-sm text-arini-dark/60 font-medium">336+ Avaliações Reais</p>
-            </motion.div>
-            
-            <motion.div variants={fadeUp} className="flex flex-col items-center text-center px-4">
-              <p className="text-3xl font-display font-semibold text-arini-dark mb-1">5+</p>
-              <p className="text-sm text-arini-dark/60 font-medium">Anos de Excelência</p>
-            </motion.div>
-            
-            <motion.div variants={fadeUp} className="flex flex-col items-center text-center px-4">
-              <p className="text-3xl font-display font-semibold text-arini-dark mb-1">100%</p>
-              <p className="text-sm text-arini-dark/60 font-medium">Foco no Paciente</p>
-            </motion.div>
-            
-            <motion.div variants={fadeUp} className="flex flex-col items-center text-center px-4">
-              <p className="text-3xl font-display font-semibold text-arini-dark mb-1">VIP</p>
-              <p className="text-sm text-arini-dark/60 font-medium">Atendimento Premium</p>
-            </motion.div>
-          </motion.div>
+            ))}
+          </div>
         </div>
       </section>
 
       {/* Sobre Nós */}
-      <section id="sobre" className="py-24 relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+      <section id="sobre" className="py-24 bg-sage-50">
+        <div className="container mx-auto px-6">
+          <div className="flex flex-col lg:flex-row items-center gap-16">
             <motion.div 
-              initial="hidden"
-              whileInView="visible"
+              initial={{ opacity: 0, x: -50 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              variants={fadeUp}
-              className="relative"
+              transition={{ duration: 0.8 }}
+              className="w-full lg:w-1/2"
             >
-              <div className="absolute -inset-4 bg-arini-sage/10 rounded-[2.5rem] transform -rotate-3"></div>
-              <img 
-                src="https://image.pollinations.ai/prompt/premium%20aesthetics%20clinic%20interior%20bright%20clean%20sage%20green%20and%20nude%20decor%208k%20photorealistic?width=800&height=1000&nologo=true" 
-                alt="Interior Clínica Arini" 
-                className="relative rounded-[2rem] shadow-2xl object-cover w-full h-[600px]"
-              />
-              <div className="absolute -bottom-8 -right-8 glass-panel p-6 rounded-2xl max-w-xs">
-                <p className="text-arini-dark font-medium leading-tight">
-                  "Um espaço criado meticulosamente para o seu refúgio e renovação."
-                </p>
+              <div className="relative">
+                <img 
+                  src="https://image.pollinations.ai/prompt/luxurious%20aesthetic%20clinic%20reception%208k%20photorealistic%20warm%20tones?width=800&height=1000&nologo=true" 
+                  alt="Clínica Arini" 
+                  className="rounded-[2rem] shadow-2xl"
+                />
+                <div className="absolute -bottom-10 -right-10 bg-white p-8 rounded-3xl shadow-xl max-w-xs hidden md:block">
+                  <div className="text-4xl font-heading font-bold text-sage-600 mb-2">10+</div>
+                  <div className="text-sage-800 font-medium">Anos de experiência cuidando da saúde e estética.</div>
+                </div>
               </div>
             </motion.div>
-
+            
             <motion.div 
-              initial="hidden"
-              whileInView="visible"
+              initial={{ opacity: 0, x: 50 }}
+              whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              variants={staggerContainer}
+              transition={{ duration: 0.8 }}
+              className="w-full lg:w-1/2"
             >
-              <motion.h2 variants={fadeUp} className="text-4xl md:text-5xl font-display font-semibold mb-6">
-                A Excelência em cada detalhe da sua <span className="text-arini-nude">recuperação</span>.
-              </motion.h2>
-              <motion.p variants={fadeUp} className="text-lg text-arini-dark/70 mb-6 leading-relaxed">
-                Localizada no coração de Diadema (Av. São José), a <strong>Arini Podologia e Estética</strong> nasceu com um propósito claro: elevar o padrão de cuidado pessoal na região. Não somos apenas uma clínica, somos um santuário de saúde e estética dedicado a resultados reais e duradouros.
-              </motion.p>
-              <motion.p variants={fadeUp} className="text-lg text-arini-dark/70 mb-10 leading-relaxed">
-                Utilizamos equipamentos de última geração, protocolos exclusivos e um atendimento que prioriza a sua individualidade, o seu conforto e o seu tempo.
-              </motion.p>
-
-              <motion.ul variants={staggerContainer} className="space-y-4 mb-10">
+              <h2 className="text-sm font-bold tracking-widest text-nude-500 uppercase mb-4">Sobre a Arini</h2>
+              <h3 className="text-4xl md:text-5xl font-heading font-bold text-sage-900 mb-6 leading-tight">
+                Saúde, Estética e Bem-Estar no coração de Diadema
+              </h3>
+              <p className="text-lg text-sage-600 mb-6 leading-relaxed">
+                Localizada estrategicamente no Centro de Diadema (próximo à Marabraz e Marisa), a <strong>Arini Podologia e Estética</strong> nasceu com o propósito de oferecer um atendimento de elite para a saúde dos seus pés e cuidado com o seu corpo.
+              </p>
+              <p className="text-lg text-sage-600 mb-10 leading-relaxed">
+                Nossos profissionais são altamente capacitados e utilizamos equipamentos de última geração com protocolos rigorosos de biossegurança. O seu conforto e resultado são a nossa prioridade absoluta.
+              </p>
+              
+              <ul className="space-y-4 mb-10">
                 {[
-                  "Profissionais altamente especializados.",
-                  "Ambiente rigorosamente esterilizado.",
-                  "Localização privilegiada no Centro de Diadema.",
-                  "Tratamentos personalizados para o seu biotipo."
-                ].map((item, index) => (
-                  <motion.li variants={fadeUp} key={index} className="flex items-center gap-3">
-                    <CheckCircle2 className="text-arini-sage flex-shrink-0" size={24} />
-                    <span className="text-arini-dark/80 font-medium">{item}</span>
-                  </motion.li>
+                  "Avaliação minuciosa e personalizada.",
+                  "Ambiente climatizado e relaxante.",
+                  "Materiais 100% descartáveis e esterilizados."
+                ].map((item, i) => (
+                  <li key={i} className="flex items-center gap-3 text-sage-800 font-medium">
+                    <CheckCircle2 className="text-nude-400" size={24} />
+                    {item}
+                  </li>
                 ))}
-              </motion.ul>
+              </ul>
+              
+              <a href="https://wa.me/5511952681111" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 bg-sage-900 hover:bg-sage-800 text-white px-8 py-4 rounded-full transition-all text-lg font-medium shadow-lg">
+                Falar com a Especialista
+              </a>
             </motion.div>
           </div>
         </div>
       </section>
 
       {/* Serviços */}
-      <section id="servicos" className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <motion.span 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-arini-sage font-medium tracking-wider uppercase text-sm mb-4 block"
-            >
-              Nossas Especialidades
-            </motion.span>
-            <motion.h2 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="text-4xl md:text-5xl font-display font-semibold mb-6"
-            >
-              Tratamentos que elevam a sua <span className="text-arini-nude">autoestima</span>.
-            </motion.h2>
+      <section className="py-24 bg-white">
+        <div className="container mx-auto px-6">
+          <div className="text-center max-w-3xl mx-auto mb-20">
+            <h2 className="text-sm font-bold tracking-widest text-nude-500 uppercase mb-4">Nossa Expertise</h2>
+            <h3 className="text-4xl md:text-5xl font-heading font-bold text-sage-900 mb-6">
+              Tratamentos Premium
+            </h3>
+            <p className="text-lg text-sage-600">
+              Soluções completas e especializadas para garantir a saúde dos seus pés e realçar a sua beleza natural.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {/* Card 1 */}
-            <motion.div 
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="group rounded-3xl overflow-hidden bg-[#F9F9F8] border border-gray-100 hover:shadow-2xl transition-all duration-500 hover:-translate-y-2"
-            >
-              <div className="h-64 overflow-hidden relative">
-                <img 
-                  src="https://image.pollinations.ai/prompt/luxurious%20foot%20spa%20treatment%20water%20flowers%20photorealistic%20close%20up%208k?width=800&height=800&nologo=true" 
-                  alt="Podologia Clínica" 
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute top-4 left-4 glass-panel p-2 rounded-full">
-                  <Leaf className="text-arini-nude" size={20} />
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+            {[
+              {
+                title: "Podologia Clínica Avançada",
+                desc: "Tratamento especializado de calosidades, unhas encravadas, micoses e saúde preventiva dos pés.",
+                img: "https://image.pollinations.ai/prompt/professional%20podiatry%20foot%20care%20spa%20treatment%20macro%20clean%208k?width=800&height=1000&nologo=true"
+              },
+              {
+                title: "Estética Facial e Corporal",
+                desc: "Protocolos exclusivos de rejuvenescimento, limpeza de pele, massagens modeladoras e relaxantes.",
+                img: "https://image.pollinations.ai/prompt/luxurious%20facial%20aesthetics%20massage%20spa%20treatment%20warm%20lighting%208k?width=800&height=1000&nologo=true"
+              },
+              {
+                title: "Reflexologia e SPA dos Pés",
+                desc: "Massagem terapêutica que alivia tensões, melhora a circulação e proporciona relaxamento profundo.",
+                img: "https://image.pollinations.ai/prompt/relaxing%20foot%20massage%20spa%20environment%20candles%20towels%208k?width=800&height=1000&nologo=true"
+              }
+            ].map((srv, i) => (
+              <motion.div 
+                key={i}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: i * 0.2 }}
+                className="group rounded-[2rem] overflow-hidden bg-sage-50 border border-sage-100 hover:shadow-2xl transition-all duration-500"
+              >
+                <div className="relative h-80 overflow-hidden">
+                  <img src={srv.img} alt={srv.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-sage-900/80 to-transparent"></div>
+                  <h4 className="absolute bottom-6 left-6 text-2xl font-heading font-bold text-white pr-6">{srv.title}</h4>
                 </div>
-              </div>
-              <div className="p-8">
-                <h3 className="text-2xl font-display font-semibold mb-3">Podologia Clínica Premium</h3>
-                <p className="text-arini-dark/70 mb-6 leading-relaxed">
-                  Tratamento especializado para a saúde integral dos seus pés. Soluções indolores para unhas encravadas, calosidades e ressecamento profundo, devolvendo conforto e estética.
-                </p>
-                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-arini-nude font-medium inline-flex items-center gap-2 hover:text-arini-nudedark transition-colors">
-                  Saber mais <ChevronRight size={16} />
-                </a>
-              </div>
-            </motion.div>
-
-            {/* Card 2 */}
-            <motion.div 
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
-              className="group rounded-3xl overflow-hidden bg-[#F9F9F8] border border-gray-100 hover:shadow-2xl transition-all duration-500 hover:-translate-y-2"
-            >
-              <div className="h-64 overflow-hidden relative">
-                <img 
-                  src="https://image.pollinations.ai/prompt/woman%20receiving%20luxurious%20facial%20treatment%20spa%20glowing%20skin%20photorealistic?width=800&height=800&nologo=true" 
-                  alt="Estética Facial" 
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute top-4 left-4 glass-panel p-2 rounded-full">
-                  <Sparkle className="text-arini-sage" size={20} />
+                <div className="p-8">
+                  <p className="text-sage-600 mb-6 leading-relaxed">{srv.desc}</p>
+                  <a href="https://wa.me/5511952681111" target="_blank" rel="noreferrer" className="inline-flex items-center font-bold text-nude-500 hover:text-nude-600 transition-colors">
+                    Saber mais <ChevronRight size={20} className="ml-1" />
+                  </a>
                 </div>
-              </div>
-              <div className="p-8">
-                <h3 className="text-2xl font-display font-semibold mb-3">Estética Facial Avançada</h3>
-                <p className="text-arini-dark/70 mb-6 leading-relaxed">
-                  Protocolos faciais que devolvem a luminosidade e a juventude da sua pele. Limpeza de pele profunda, peelings e hidratações com dermocosméticos de alta performance.
-                </p>
-                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-arini-sage font-medium inline-flex items-center gap-2 hover:text-arini-sagedark transition-colors">
-                  Saber mais <ChevronRight size={16} />
-                </a>
-              </div>
-            </motion.div>
-
-            {/* Card 3 */}
-            <motion.div 
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3 }}
-              className="group rounded-3xl overflow-hidden bg-[#F9F9F8] border border-gray-100 hover:shadow-2xl transition-all duration-500 hover:-translate-y-2"
-            >
-              <div className="h-64 overflow-hidden relative">
-                <img 
-                  src="https://image.pollinations.ai/prompt/luxurious%20body%20massage%20spa%20oils%20warm%20light%20photorealistic?width=800&height=800&nologo=true" 
-                  alt="Estética Corporal" 
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute top-4 left-4 glass-panel p-2 rounded-full">
-                  <Droplets className="text-arini-nude" size={20} />
-                </div>
-              </div>
-              <div className="p-8">
-                <h3 className="text-2xl font-display font-semibold mb-3">Terapias Corporais</h3>
-                <p className="text-arini-dark/70 mb-6 leading-relaxed">
-                  Tratamentos estéticos corporais focados em redução de medidas, flacidez e relaxamento profundo. Uma verdadeira pausa na sua rotina para reconectar corpo e mente.
-                </p>
-                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-arini-nude font-medium inline-flex items-center gap-2 hover:text-arini-nudedark transition-colors">
-                  Saber mais <ChevronRight size={16} />
-                </a>
-              </div>
-            </motion.div>
+              </motion.div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* Protocolo Arini (Exclusividade VIP) */}
-      <section id="protocolo" className="relative py-32 overflow-hidden bg-arini-dark text-white">
-        <div className="absolute inset-0 z-0 opacity-40">
+      {/* Diferencial VIP */}
+      <section className="relative py-32 flex items-center justify-center">
+        <div className="absolute inset-0 z-0">
           <img 
-            src="https://image.pollinations.ai/prompt/dark%20moody%20luxurious%20spa%20room%20candles%20gold%20details%20photorealistic%208k?width=1920&height=1080&nologo=true" 
-            alt="Ambiente VIP" 
-            className="w-full h-full object-cover"
+            src="https://image.pollinations.ai/prompt/premium%20aesthetics%20clinic%20modern%20luxury%20interior%20design%20massage%20bed%208k?width=1920&height=1080&nologo=true" 
+            alt="Experiência VIP Arini" 
+            className="w-full h-full object-cover fixed-bg"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-arini-dark via-arini-dark/80 to-arini-dark"></div>
+          <div className="absolute inset-0 bg-sage-900/80 backdrop-blur-sm"></div>
         </div>
-
-        <div className="relative z-10 max-w-7xl mx-auto px-6 lg:px-12 text-center">
+        
+        <div className="container mx-auto px-6 relative z-10">
           <motion.div 
-            initial={{ opacity: 0, scale: 0.9 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8 }}
-            className="max-w-4xl mx-auto glass-panel-dark rounded-[3rem] p-12 md:p-20 border border-white/10"
+            className="max-w-4xl mx-auto bg-white/10 backdrop-blur-xl border border-white/20 p-12 md:p-16 rounded-[3rem] text-center shadow-2xl"
           >
-            <Heart className="w-12 h-12 text-arini-nude mx-auto mb-8 opacity-80" />
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-display font-semibold mb-8 tracking-tight">
-              O Protocolo Arini de <br/> <span className="text-arini-nude">Renovação Absoluta.</span>
+            <Shield className="text-nude-400 mx-auto mb-6" size={48} />
+            <h2 className="text-3xl md:text-5xl font-heading font-bold text-white mb-6 leading-tight">
+              O Protocolo Exclusivo Arini
             </h2>
-            <p className="text-lg md:text-xl text-white/70 mb-10 leading-relaxed font-light">
-              Nós entendemos que a verdadeira estética começa de dentro para fora. Criamos um protocolo exclusivo na clínica Arini, em Diadema, que une técnicas avançadas de podologia e estética com um ambiente de aromaterapia, cromoterapia e relaxamento sonoro. Não é apenas uma sessão, é a sua assinatura de amor-próprio.
+            <p className="text-xl text-sage-100 mb-10 font-light leading-relaxed">
+              Não somos apenas uma clínica. Oferecemos uma experiência completa de cuidado em Diadema. O <strong>Protocolo Arini</strong> une avaliação podológica detalhada com terapias de relaxamento, em uma sala VIP preparada com aromaterapia e cromoterapia exclusivamente para o seu atendimento.
             </p>
-            <a 
-              href={WHATSAPP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-white text-arini-dark px-8 py-4 rounded-full font-medium hover:bg-arini-nude hover:text-white transition-all duration-300 hover:scale-105"
-            >
-              Vivenciar a Experiência Arini
+            <a href="https://wa.me/5511952681111" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 bg-white text-sage-900 px-10 py-4 rounded-full transition-all text-lg font-bold hover:scale-105">
+              Reservar Minha Sessão VIP
             </a>
           </motion.div>
         </div>
       </section>
 
       {/* Depoimentos */}
-      <section id="depoimentos" className="py-24 bg-arini-light">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <h2 className="text-4xl md:text-5xl font-display font-semibold mb-6">
-              A palavra de quem <span className="text-arini-sage">confia em nós</span>.
-            </h2>
-            <p className="text-lg text-arini-dark/70">
-              Faça parte das centenas de clientes de Diadema e região que transformaram sua qualidade de vida com a Arini.
+      <section className="py-24 bg-sage-50">
+        <div className="container mx-auto px-6">
+          <div className="text-center max-w-3xl mx-auto mb-20">
+            <h2 className="text-sm font-bold tracking-widest text-nude-500 uppercase mb-4">Experiências Reais</h2>
+            <h3 className="text-4xl md:text-5xl font-heading font-bold text-sage-900 mb-6">
+              O que nossos clientes dizem
+            </h3>
+            <div className="flex items-center justify-center gap-2 mb-4">
+              {[1,2,3,4,5].map(i => <Star key={i} className="text-yellow-400 fill-yellow-400" size={24} />)}
+            </div>
+            <p className="text-lg text-sage-600 font-medium">
+              Nota 4.9 baseada em 336 avaliações reais.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {[
-              {
-                text: "Profissionalismo impecável! O ambiente é extremamente limpo e relaxante. Resolveu meu problema de unha encravada sem dor, algo que eu achava impossível. Recomendo de olhos fechados no centro de Diadema.",
-                name: "Juliana Santos",
-                service: "Podologia Clínica"
-              },
-              {
-                text: "A limpeza de pele da Arini é um verdadeiro SPA. Saí de lá me sentindo renovada, a pele com um viço incrível. O atendimento é super exclusivo e atencioso. Virei cliente fixa!",
-                name: "Mariana Costa",
-                service: "Estética Facial"
-              },
-              {
-                text: "Lugar maravilhoso! Fácil acesso ali na Av. São José. As massagens corporais são perfeitas, ambiente climatizado, música relaxante. É o meu momento da semana para desligar do mundo.",
-                name: "Fernanda Lima",
-                service: "Terapias Corporais"
-              }
+              { name: "Maria Silva", text: "Profissionais excelentes! A clínica é linda e super limpa. Meu tratamento de podologia resolveu um problema que eu tinha há anos. Recomendo de olhos fechados em Diadema." },
+              { name: "Carlos Ferreira", text: "Atendimento nota 1000. Fui muito bem recebido, a sala é extremamente confortável. Vale cada centavo pela qualidade e atenção aos detalhes." },
+              { name: "Ana Paula", text: "Fiz uma limpeza de pele e saí renovada. A Arini realmente tem um padrão de qualidade diferenciado. O ambiente passa muita paz e profissionalismo." }
             ].map((dep, i) => (
-               <motion.div 
+              <motion.div 
                 key={i}
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: i * 0.2 }}
-                className="bg-white p-8 rounded-3xl shadow-sm border border-gray-50 relative"
+                transition={{ duration: 0.6, delay: i * 0.2 }}
+                className="bg-white p-10 rounded-[2rem] shadow-lg shadow-sage-200/50 relative"
               >
-                <div className="flex text-yellow-400 mb-6">
-                  {[...Array(5)].map((_, j) => <Star key={j} size={16} fill="currentColor" />)}
+                <div className="absolute top-10 right-10 text-sage-200">
+                  <svg width="40" height="40" viewBox="0 0 24 24" fill="currentColor"><path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/></svg>
                 </div>
-                <p className="text-arini-dark/80 mb-8 italic leading-relaxed">"{dep.text}"</p>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center gap-1 mb-6">
+                  {[1,2,3,4,5].map(star => <Star key={star} className="text-yellow-400 fill-yellow-400" size={16} />)}
+                </div>
+                <p className="text-sage-700 leading-relaxed mb-8 italic">"{dep.text}"</p>
+                <div className="flex items-center gap-4">
+                  <div className="w-12 h-12 bg-nude-200 rounded-full flex items-center justify-center text-sage-800 font-bold font-heading">
+                    {dep.name.charAt(0)}
+                  </div>
                   <div>
-                    <p className="font-semibold font-display text-lg">{dep.name}</p>
-                    <p className="text-sm text-arini-nude font-medium">{dep.service}</p>
+                    <h5 className="font-bold text-sage-900">{dep.name}</h5>
+                    <p className="text-sm text-sage-500">Cliente Verificado</p>
                   </div>
                 </div>
               </motion.div>
@@ -463,104 +311,55 @@ export default function App() {
         </div>
       </section>
 
-      {/* Localização e Contato */}
-      <section className="py-24 bg-white relative">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-            <motion.div 
-              initial={{ opacity: 0, x: -30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-            >
-              <h2 className="text-4xl md:text-5xl font-display font-semibold mb-6">
-                Sua nova <span className="text-arini-nude">clínica de confiança</span>.
-              </h2>
-              <p className="text-lg text-arini-dark/70 mb-10 leading-relaxed">
-                Estamos localizados em um ponto estratégico e de fácil acesso no Centro de Diadema, com estrutura completa para receber você com máximo conforto e discrição.
+      {/* Footer / Location */}
+      <footer className="bg-sage-900 text-sage-50 pt-24 pb-12">
+        <div className="container mx-auto px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-16">
+            <div>
+              <div className="text-3xl font-heading font-bold text-white tracking-tight mb-8">
+                ARINI <span className="text-nude-400 font-light">Podologia e Estética</span>
+              </div>
+              <p className="text-sage-300 mb-8 max-w-md leading-relaxed">
+                A sua clínica de referência em Diadema. Elevando o padrão de cuidados com a saúde dos seus pés e a sua estética.
               </p>
-
+              
               <div className="space-y-6">
                 <div className="flex items-start gap-4">
-                  <div className="bg-arini-sage/10 p-3 rounded-full text-arini-sage mt-1">
-                    <MapPin size={24} />
-                  </div>
+                  <MapPin className="text-nude-400 shrink-0 mt-1" />
                   <div>
-                    <h4 className="font-semibold text-xl font-display mb-1">Endereço</h4>
-                    <p className="text-arini-dark/70 leading-relaxed">
-                      Av. São José, 54 - Sala 01 - Centro<br/>
-                      Diadema - SP, 09910-380<br/>
-                      <span className="text-sm font-medium mt-1 inline-block bg-gray-100 px-2 py-1 rounded">Em cima das lojas Marabraz, próximo à Marisa</span>
-                    </p>
+                    <h5 className="font-bold text-white mb-1">Localização Privilegiada</h5>
+                    <p className="text-sage-300">Av. São José, 54 - Sala 01<br/>Centro, Diadema - SP, 09910-380<br/><span className="text-sm italic">Em cima das lojas Marabraz, próximo às lojas Marisa</span></p>
                   </div>
                 </div>
-
+                
                 <div className="flex items-start gap-4">
-                  <div className="bg-arini-nude/10 p-3 rounded-full text-arini-nude mt-1">
-                    <Phone size={24} />
-                  </div>
+                  <Phone className="text-nude-400 shrink-0 mt-1" />
                   <div>
-                    <h4 className="font-semibold text-xl font-display mb-1">Contato Exclusivo</h4>
-                    <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className="text-arini-dark/70 hover:text-arini-nude transition-colors block">
-                      (11) 95268-1111 (WhatsApp)
-                    </a>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="bg-arini-dark/5 p-3 rounded-full text-arini-dark mt-1">
-                    <Clock size={24} />
-                  </div>
-                  <div>
-                    <h4 className="font-semibold text-xl font-display mb-1">Horário de Atendimento</h4>
-                    <p className="text-arini-dark/70">
-                      Segunda a Sexta: 09:00 - 19:00<br/>
-                      Sábado: 09:00 - 14:00 (Agendamento prévio)
-                    </p>
+                    <h5 className="font-bold text-white mb-1">Contato Rápido</h5>
+                    <p className="text-sage-300">(11) 95268-1111</p>
                   </div>
                 </div>
               </div>
-            </motion.div>
-
-            <motion.div 
-              initial={{ opacity: 0, x: 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className="h-[500px] w-full rounded-3xl overflow-hidden shadow-2xl border border-gray-100 relative group"
-            >
-              <div className="absolute inset-0 bg-arini-dark/5 group-hover:bg-transparent transition-colors z-10 pointer-events-none"></div>
-              {/* Latitude: -23.686333, Longitude: -46.626003 */}
-              <iframe 
-                className="w-full h-full border-0" 
-                loading="lazy" 
-                allowFullScreen 
-                src="https://maps.google.com/maps?q=-23.686333,-46.626003&z=16&output=embed"
-                title="Localização Arini Podologia e Estética"
-              ></iframe>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="bg-arini-dark text-white py-12 border-t border-white/10">
-        <div className="max-w-7xl mx-auto px-6 lg:px-12">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-            <div className="text-center md:text-left">
-              <span className="font-display font-semibold text-2xl tracking-tight block mb-2">
-                Arini<span className="text-arini-nude">.</span>
-              </span>
-              <p className="text-white/50 text-sm">
-                Podologia Clínica e Estética Avançada.<br/>
-                CNPJ: 00.000.000/0000-00 (Exemplo)
-              </p>
             </div>
             
-            <div className="text-center md:text-right">
-              <p className="text-white/50 text-sm mb-2">
-                © 2026 Arini Podologia e Estética.<br className="md:hidden" /> Todos os direitos reservados.
-              </p>
-              <a href="#" className="text-white/30 text-xs hover:text-white transition-colors">Política de Privacidade</a>
+            <div className="bg-white/5 p-2 rounded-3xl border border-white/10 backdrop-blur-sm">
+              <iframe 
+                className="w-full h-[400px] rounded-2xl shadow-xl border-0 grayscale hover:grayscale-0 transition-all duration-700" 
+                loading="lazy" 
+                allowFullScreen 
+                src="https://maps.google.com/maps?q=-23.686333,-46.626003&z=15&output=embed"
+              ></iframe>
             </div>
+          </div>
+          
+          <div className="border-t border-white/10 pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p className="text-sage-400 text-sm">
+              © {new Date().getFullYear()} Arini Podologia e Estética. Todos os direitos reservados.
+            </p>
+            <a href="https://wa.me/5511952681111" target="_blank" rel="noreferrer" className="flex items-center gap-2 bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-full transition-all text-sm font-bold shadow-lg shadow-green-500/20">
+              <Phone size={18} />
+              Agendar via WhatsApp
+            </a>
           </div>
         </div>
       </footer>
